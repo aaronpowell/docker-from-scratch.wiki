@@ -94,3 +94,71 @@ _Goal_: Introduce the `Dockerfile` and create an image.
 ## Step 8 - Intro to `docker-compose`
 
 _Goal_: Introduce `docker-compose` for defining environments.
+
+### Exercises
+
+- Open the `docker-compose.yml` in an editor
+  - Inspect the different parts of the file relative to the `docker run` commands, see [the reference](https://docs.docker.com/compose/compose-file/) to understand it
+
+## Step 9 - Combining `docker-compose` and `Dockerfile`
+
+_Goal_: See how we can combine `docker-compose` and a `Dockerfile`
+
+### Exercises
+
+- See the differences in the `docker-compose.yml` now that we use the `Dockerfile`
+
+## Step 10 - Environment variables
+
+_Goal_: Learn about environment variables in docker.
+
+### Exercises
+
+- Open a SQL Server management tool (LINQPad, SQL Server Management Studio, etc.) and connect using `sa` and the password from the environment variable
+
+## Step 11 - Composing an environment
+
+_Goal_: Using a compose file to represent multiple services that talk to each other
+
+_Note_: This step assumes you have access to Visual Studio 2017
+
+### Exercises
+
+- Set the `docker-compose` project to the **startup project** in Visual Studio and launch
+- In your browser register a new account
+- Open a SQL Server management tool (LINQPad, SQL Server Management Studio, etc.) and connect using `sa` and the password from the environment variable
+- In your browser apply the EF migrations
+- Refresh your SQL explorer and see the new DB was created
+
+## Step 12 - Hiding the SQL server
+
+_Goal_: Using a compose file to represent multiple services that talk to each other, but without port binding SQL
+
+_Note_: This step assumes you have access to Visual Studio 2017
+
+### Exercises
+
+- Set the `docker-compose` project to the **startup project** in Visual Studio and launch
+- In your browser register a new account
+- In your browser apply the EF migrations
+- Open a SQL Server management tool (LINQPad, SQL Server Management Studio, etc.) and connect using `sa` and the password from the environment variable, which will timeout
+- On the **Host** run `docker network ls` and find the two networks created by the compose file, they are suffixed `_web` and `_db`
+- Run an interactive container with `ubuntu` and connect to the `_db` network
+  - `docker run -it --rm --network <network name> Ubuntu /bin/bash`
+- Install `ping` in the container
+  - `apt-get update && apt-get install iputils-ping -y`
+- Ping the SQL server using its network alias
+  - `ping sql`
+- Run an interactive container with `ubuntu` and connect to the `_web` network
+  - `docker run -it --rm --network <network name> Ubuntu /bin/bash`
+- Install `ping` in the container
+  - `apt-get update && apt-get install iputils-ping -y`
+- Ping the SQL server using its network alias (which will timeout)
+
+## Step 13 - `FROM scratch`
+
+_Goal_: Create a docker image that uses the `scratch` base image.
+
+### Exercises
+
+No exercises, just running a Go lang app in the smallest image possible!
