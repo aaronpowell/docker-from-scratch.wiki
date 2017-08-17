@@ -69,7 +69,7 @@ _Note_: If you're on a non-Windows OS you'll need to change `%CD%` to your OS's 
 
 ## Step 6 - Run a node.js webserver with port binding
 
-_Goal_: See how we can use port bindings from host to container
+_Goal_: See how we can use port bindings from host to container.
 
 _Note_: If you're on a non-Windows OS you'll need to change `%CD%` to your OS's approach of getting the current working directory.
 
@@ -79,3 +79,18 @@ _Note_: If you're on a non-Windows OS you'll need to change `%CD%` to your OS's 
 - On the **Host** run `docker inspect --format='{{range $p, $conf := .NetworkSettings.Ports}} {{$p}} -> {{(index $conf 0).HostPort}} {{end}}' node`
   - See that the port `3000` on `tcp` in the container is bound to `8080` on the host
 
+## Step 7 - Creating images
+
+_Goal_: Introduce the `Dockerfile` and create an image.
+
+### Exercises
+
+- Open the `Dockerfile` in an editor
+  - Inspect the different commands in the Dockerfile, see [the reference](https://docs.docker.com/engine/reference/builder) to understand them
+- On the **Host** run `docker images`
+  - There is a new image called `nodejs-app` which we just created
+- On the **Host** run `docker ps` and see the `node` container uses the `nodejs-app` image
+
+## Step 8 - Intro to `docker-compose`
+
+_Goal_: Introduce `docker-compose` for defining environments.
