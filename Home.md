@@ -162,3 +162,11 @@ _Goal_: Create a docker image that uses the `scratch` base image.
 ### Exercises
 
 No exercises, just running a Go lang app in the smallest image possible!
+
+## Step 14 - Multi-stage `Dockerfile`s
+
+_Goal_: Combine build and app into a single `Dockerfile`
+
+### Exercises
+
+There's no explicit exercise, just a reformatted `Dockerfile` that has a _build_ image created and then the `application` image.
